@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Validasi Data</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+background-color: #f2f5fa;
+font-family: Arial, sans-serif;
+}
+.card {
+max-width: 450px;
+margin: 80px auto;
+border-radius: 15px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+</style>
+</head>
+<body>
+<div class="card p-4">
+<h3 class="text-center mb-3">Formulir Registrasi</h3>
+<form id="dataForm" novalidate>
+<div class="mb-3">
+<label for="nama" class="form-label">Nama Lengkap</label>
+<input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap">
+<div class="invalid-feedback">Bagian nama tidak boleh dibiarkan kosong.</div>
+</div>
+
+
+<div class="mb-3">
+<label for="email" class="form-label">Alamat Email</label>
+<input type="email" class="form-control" id="email" placeholder="cth: user@gmail.com">
+<div class="invalid-feedback">Format email tidak sesuai (cth: user@gmail.com).</div>
+</div>
+
+
+<div class="mb-3">
+<label for="password" class="form-label">Kata Sandi</label>
+<input type="password" class="form-control" id="password" placeholder="Minimal 8 karakter">
+<div class="invalid-feedback">Kata sandi harus terdiri dari setidaknya 8 karakter.</div>
+</div>
+
+
+<button type="submit" class="btn btn-primary w-100">Kirim</button>
+</form>
+</div>
+
+
+<script>
+document.getElementById('dataForm').addEventListener('submit', function(event) {
+event.preventDefault();
+const nama = document.getElementById('nama');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+
+
+let valid = true;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+// Reset semua status validasi
+[nama, email, password].forEach(input => input.classList.remove('is-invalid'));
+
+
+if (nama.value.trim() === '') {
+nama.classList.add('is-invalid');
+valid = false;
+}
+
+
+if (!emailPattern.test(email.value.trim())) {
+email.classList.add('is-invalid');
+valid = false;
+}
+
+
+if (password.value.length < 8) {
+password.classList.add('is-invalid');
+valid = false;
+}
+
+
+if (valid) {
+alert('Data telah berhasil dikirim. Terima kasih sudah mengisi formulir!');
+this.reset();
+}
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
